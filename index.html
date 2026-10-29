@@ -15,7 +15,9 @@
 <meta name="ai-disclosure" content="Drafted with Grok (xAI). Reviewed and published by Chris Hubweber, Berlin.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#efeae0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23efeae0' stroke='%237a2216' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%237a2216' stroke-width='1.5'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%237a2216'%3EC.H.%3C/text%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-pD5MR++gR5s/MWtYSZO2F7rjPLUOxPRG4KkTX9GZpwc='; img-src data:; base-uri 'none'; form-action 'none'">
 <title>CHRIS HUBWEBER — Berlin</title>
 <style>
   :root {
@@ -35,8 +37,8 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 17px;
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 1.0625rem;
     line-height: 1.55;
   }
 
@@ -84,7 +86,7 @@
 
   .kicker {
     margin: 0 0 14px;
-    font-size: 12px;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -107,7 +109,7 @@
     flex-wrap: wrap;
     gap: 8px 18px;
     margin: 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   .nav a { text-decoration: none; border-bottom: 1px solid var(--ink); }
@@ -129,12 +131,12 @@
 
   .layout > *,
   .bench li > *,
-  .line span,
-  .line b {
+  .line dt,
+  .line dd {
     min-width: 0;
   }
 
-  p, li, a, h1 {
+  p, li, a, h1, dd {
     overflow-wrap: break-word;
   }
 
@@ -151,7 +153,7 @@
     display: block;
     margin-bottom: 6px;
     color: var(--mark);
-    font-size: 12px;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
   }
 
@@ -197,7 +199,7 @@
     text-align: center;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.2;
     font-weight: 650;
     transform: rotate(-8deg);
@@ -219,7 +221,7 @@
     padding: 10px 18px;
     background: var(--ink);
     color: var(--paper);
-    font-size: 12px;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
@@ -231,17 +233,20 @@
     align-items: baseline;
     padding: 9px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 14.5px;
+    font-size: 0.90625rem;
   }
 
   .line:last-child { border-bottom: 0; }
+
+  .line dt,
+  .line dd { margin: 0; }
 
   .dots {
     border-bottom: 1px dotted #8a8172;
     transform: translateY(-4px);
   }
 
-  .line b {
+  .line dd {
     font-weight: 650;
     text-align: right;
     overflow-wrap: anywhere;
@@ -252,7 +257,7 @@
     padding-top: 18px;
     border-top: 3px solid var(--ink);
     color: var(--muted);
-    font-size: 14.5px;
+    font-size: 0.90625rem;
   }
 
   .notice h2 { font-size: 1.25rem; color: var(--ink); }
@@ -269,7 +274,7 @@
   @media (max-width: 640px) {
     .wrap { padding: 22px 16px 56px; }
     .line { grid-template-columns: 1fr; gap: 2px; }
-    .line b { text-align: left; }
+    .line dd { text-align: left; }
     .dots { display: none; }
     .ticket-head { letter-spacing: 0.08em; }
   }
@@ -305,63 +310,61 @@
         <section id="file">
           <span class="idx">01</span>
           <h2>The file</h2>
-          <p>Each instrument on this bench is a single HTML file, or a small folder when a launcher is required. The file uses no outside font, script, icon, or image. After it loads, it does not call another site to keep working.</p>
+          <p>This page is one HTML file. It uses no outside font, script, icon, or image. After it loads, it does not call another site to keep working.</p>
         </section>
 
         <section id="name">
           <span class="idx">02</span>
           <h2>The name</h2>
           <p>The name on this page is CHRIS HUBWEBER. That is the display name on X. One person in Berlin. The name is not a product, a model, or a firm.</p>
-          <p>RasterGeo is a proof file on this bench. It is a geometric raster board in one file. It is not a separate name and not a download from this page.</p>
         </section>
 
         <section id="bench">
           <span class="idx">03</span>
           <h2>On the bench</h2>
-          <p>Three files show the standard.</p>
+          <p>Three instruments set the standard. Each is one HTML file plus a small launcher. This page does not serve them.</p>
           <ul class="bench">
-            <li><strong>RasterGeo</strong><span>A geometric raster board. One file.</span></li>
-            <li><strong>AI-Builder-Bench</strong><span>A local tool from the same bench.</span></li>
-            <li><strong>Prompt-Forge</strong><span>A local tool from the same bench.</span></li>
+            <li><strong>RasterGeo</strong><span>A geometric raster board. A proof file, not a second name, and not a download from this page.</span></li>
+            <li><strong>AI-Builder-Bench</strong><span>Local builder utilities. No account. Data stays in the browser.</span></li>
+            <li><strong>Prompt-Forge</strong><span>A local prompt library with variables and versions. No account. Data stays in the browser.</span></li>
           </ul>
         </section>
 
         <section id="person">
           <span class="idx">04</span>
           <h2>The person</h2>
-          <p>One person: CHRIS HUBWEBER, Berlin. The X handle is <a href="https://x.com/PHANTOMP9">@PHANTOMP9</a>. The profile also gives the name 克里斯·胡布维伯. A question about these files can go there.</p>
+          <p>One person: CHRIS HUBWEBER, Berlin. The X handle is <a href="https://x.com/PHANTOMP9" rel="noreferrer">@PHANTOMP9</a>. The profile also gives the name <span lang="zh-Hans">克里斯·胡布维伯</span>. A question about these files can go there.</p>
         </section>
       </main>
 
       <aside class="side">
-        <div class="stamp">C.H.</div>
-        <div class="ticket" aria-label="Bench card">
+        <div class="stamp" aria-hidden="true">C.H.</div>
+        <dl class="ticket">
           <div class="ticket-head">
-            <span>Bench</span>
+            <span>This page</span>
             <span>2026</span>
           </div>
-          <div class="line"><span>Name</span><span class="dots"></span><b>CHRIS HUBWEBER</b></div>
-          <div class="line"><span>X</span><span class="dots"></span><b>@PHANTOMP9</b></div>
-          <div class="line"><span>Place</span><span class="dots"></span><b>Berlin</b></div>
-          <div class="line"><span>File</span><span class="dots"></span><b>one HTML file</b></div>
-          <div class="line"><span>After open</span><span class="dots"></span><b>network off</b></div>
-          <div class="line"><span>Sign-in</span><span class="dots"></span><b>none</b></div>
-          <div class="line"><span>Scripts</span><span class="dots"></span><b>none</b></div>
-        </div>
+          <div class="line"><dt>Name</dt><span class="dots" aria-hidden="true"></span><dd>CHRIS HUBWEBER</dd></div>
+          <div class="line"><dt>X</dt><span class="dots" aria-hidden="true"></span><dd>@PHANTOMP9</dd></div>
+          <div class="line"><dt>Place</dt><span class="dots" aria-hidden="true"></span><dd>Berlin</dd></div>
+          <div class="line"><dt>File</dt><span class="dots" aria-hidden="true"></span><dd>one HTML file</dd></div>
+          <div class="line"><dt>After open</dt><span class="dots" aria-hidden="true"></span><dd>network off</dd></div>
+          <div class="line"><dt>Sign-in</dt><span class="dots" aria-hidden="true"></span><dd>none</dd></div>
+          <div class="line"><dt>Scripts</dt><span class="dots" aria-hidden="true"></span><dd>none</dd></div>
+        </dl>
       </aside>
     </div>
 
     <footer class="notice" id="notice">
       <span class="idx">Notice</span>
       <h2>Who is responsible</h2>
-      <p>Chris Hubweber (克里斯·胡布维伯), Berlin, Germany, is the person responsible for this file. Contact is only <a href="https://x.com/PHANTOMP9">https://x.com/PHANTOMP9</a>. That profile has no website.</p>
-      <p>The name on this page is CHRIS HUBWEBER. It is not a company, not an institute, and not a commercial-register entry. No VAT identification number is stated here.</p>
-      <p>This is a private publication by a natural person. It is not commercial telemedia under § 5 of the German Digitale-Dienste-Gesetz (DDG), so a commercial imprint address is not part of this page. It is not a journalistic-editorial service under § 18 of the Medienstaatsvertrag (MStV). Nothing on this page is an offer of goods or services. Reading it makes no contract.</p>
+      <p>Chris Hubweber (<span lang="zh-Hans">克里斯·胡布维伯</span>), Berlin, Germany, is the person responsible for this file. Contact is only <a href="https://x.com/PHANTOMP9" rel="noreferrer">https://x.com/PHANTOMP9</a>. That profile's website is this page.</p>
+      <p>The name on this page is CHRIS HUBWEBER. It is not a company, not an institute, and not a commercial-register entry. No postal address is stated here. No VAT identification number is stated here.</p>
+      <p>This is a private publication by a natural person. It is not commercial telemedia under § 5 of the German Digitale-Dienste-Gesetz (DDG), so a commercial imprint address is not part of this page. It is not a journalistic-editorial offer under § 18 (2) of the Medienstaatsvertrag (MStV). Nothing on this page is an offer of goods or services. Reading it makes no contract.</p>
       <p>This file sets no cookie, runs no script, and sends no data to the author. No sign-in is asked for. A host that serves a copy processes connection data under its own notice. The author does not receive that data.</p>
       <p>The text was drafted with Grok, an AI system from xAI, and reviewed by Chris Hubweber. He owns publication. This page is not an AI system and does not interact as one. © 2026 Chris Hubweber. Text, layout, and the mark in this file are original. No third-party font, script, icon, or image is included.</p>
-      <p lang="de">Anbieterkennzeichnung. Verantwortlich für diese Datei: Chris Hubweber (克里斯·胡布维伯), Berlin, Deutschland. Kontakt ausschließlich über <a href="https://x.com/PHANTOMP9">https://x.com/PHANTOMP9</a>. Private Veröffentlichung einer natürlichen Person, kein geschäftsmäßiges Telemedium im Sinne von § 5 DDG und kein journalistisch-redaktionelles Angebot im Sinne von § 18 MStV. Deshalb steht hier keine ladungsfähige Anschrift. Es wird nichts angeboten und durch das Lesen kein Vertrag geschlossen. Der Name auf dieser Seite ist CHRIS HUBWEBER. Das ist kein Unternehmen, keine Einrichtung und keine Handelsregistereintragung. Eine Umsatzsteuer-Identifikationsnummer wird hier nicht genannt. Diese Datei setzt kein Cookie, führt kein Skript aus und sendet keine Daten an den Autor. Ein Host, der eine Kopie ausliefert, verarbeitet Verbindungsdaten nach seiner eigenen Unterrichtung. Der Text wurde mit Grok (xAI) entworfen und von Chris Hubweber geprüft. Er verantwortet die Veröffentlichung. © 2026 Chris Hubweber.</p>
+      <p lang="de">Anbieterkennzeichnung. Verantwortlich für diese Datei: Chris Hubweber (<span lang="zh-Hans">克里斯·胡布维伯</span>), Berlin, Deutschland. Kontakt ausschließlich über <a href="https://x.com/PHANTOMP9" rel="noreferrer">https://x.com/PHANTOMP9</a>. Das Website-Feld dieses Profils verweist auf diese Seite. Private Veröffentlichung einer natürlichen Person. Kein geschäftsmäßiges Telemedium im Sinne von § 5 DDG, daher keine Impressumsanschrift eines geschäftsmäßigen Angebots. Kein journalistisch-redaktionell gestaltetes Angebot im Sinne von § 18 Abs. 2 MStV. Es wird nichts angeboten und durch das Lesen kein Vertrag geschlossen. Der Name auf dieser Seite ist CHRIS HUBWEBER. Das ist kein Unternehmen, keine Einrichtung und keine Handelsregistereintragung. Eine Postanschrift wird hier nicht genannt. Eine Umsatzsteuer-Identifikationsnummer wird hier nicht genannt. Diese Datei setzt kein Cookie, führt kein Skript aus und sendet keine Daten an den Autor. Ein Host, der eine Kopie ausliefert, verarbeitet Verbindungsdaten nach seiner eigenen Unterrichtung. Der Text wurde mit Grok (xAI) entworfen und von Chris Hubweber geprüft. Er verantwortet die Veröffentlichung. © 2026 Chris Hubweber.</p>
     </footer>
   </div>
 </body>
 </html>
-
