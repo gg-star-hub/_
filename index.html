@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#efeae0">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23efeae0' stroke='%237a2216' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%237a2216' stroke-width='1.5'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%237a2216'%3EC.H.%3C/text%3E%3C/svg%3E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-pD5MR++gR5s/MWtYSZO2F7rjPLUOxPRG4KkTX9GZpwc='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-BRtohmCRsfwOOBHym/nO+294dOVEM6XqhaNiwiPUw70='; img-src data:; base-uri 'none'; form-action 'none'">
 <title>CHRIS HUBWEBER — Berlin</title>
 <style>
   :root {
@@ -57,6 +57,7 @@
   a {
     color: inherit;
     text-underline-offset: 3px;
+    overflow-wrap: anywhere;
   }
 
   a:hover { text-decoration-thickness: 2px; }
@@ -65,6 +66,19 @@
     outline: 2px solid var(--mark);
     outline-offset: 3px;
   }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    transform: translateY(-160%);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 12px;
+    z-index: 2;
+  }
+
+  .skip:focus { transform: none; }
 
   .wrap {
     max-width: 1040px;
@@ -92,6 +106,8 @@
     color: var(--muted);
   }
 
+  .kicker a { text-decoration: none; border-bottom: 1px solid var(--ink); }
+
   h1 {
     margin: 0;
     font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
@@ -103,6 +119,14 @@
   }
 
   h1 .lock { white-space: nowrap; }
+
+  .han {
+    margin: 14px 0 0;
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", serif;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--muted);
+  }
 
   .nav {
     display: flex;
@@ -136,15 +160,17 @@
     min-width: 0;
   }
 
-  p, li, a, h1, dd {
+  p, li, a, h1, h2, dd, strong {
     overflow-wrap: break-word;
   }
 
   .lede {
     margin: 0 0 28px;
     max-width: 38rem;
-    font-size: 1.2rem;
-    line-height: 1.45;
+    padding-left: 16px;
+    border-left: 3px solid var(--mark);
+    font-size: 1.25rem;
+    line-height: 1.4;
   }
 
   section { margin-top: 34px; }
@@ -170,20 +196,67 @@
 
   .bench {
     list-style: none;
-    margin: 14px 0 0;
-    padding: 0;
-    border-top: 1px solid var(--ink);
+    margin: 16px 0 0;
+    padding: 0 16px;
+    background: var(--sheet);
+    border: 1px solid var(--ink);
   }
 
   .bench li {
     display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    gap: 16px;
-    padding: 12px 0;
+    grid-template-columns: 2rem minmax(0, 11rem) minmax(0, 1fr);
+    gap: 12px 16px;
+    align-items: start;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
   }
 
+  .bench li:last-child { border-bottom: 0; }
+
   .bench strong { font-weight: 650; }
+
+  .swatch {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin-top: 1px;
+  }
+
+  .swatch.rg {
+    border: 1px solid var(--mark);
+    background-image:
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark));
+    background-size: 5px 5px;
+    background-position: 4px 4px, 12px 4px, 4px 12px, 12px 12px, 20px 12px, 4px 20px;
+    background-repeat: no-repeat;
+  }
+
+  .swatch.bb {
+    border: 1px solid var(--ink);
+    background-image:
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(var(--mark), var(--mark));
+    background-size: 18px 2px, 12px 2px, 8px 2px;
+    background-position: 4px 8px, 4px 14px, 4px 20px;
+    background-repeat: no-repeat;
+  }
+
+  .swatch.pf {
+    background-image:
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark));
+    background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px;
+    background-position: left top, left top, right bottom, right bottom;
+    background-repeat: no-repeat;
+  }
 
   .side { position: sticky; top: 20px; }
 
@@ -191,21 +264,10 @@
     width: 104px;
     height: 104px;
     margin: 0 0 16px auto;
-    border: 2px solid var(--mark);
-    border-radius: 50%;
-    color: var(--mark);
-    display: grid;
-    place-items: center;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-size: 0.8125rem;
-    line-height: 1.2;
-    font-weight: 650;
     transform: rotate(-8deg);
-    box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--mark);
-    background: var(--paper);
   }
+
+  .stamp svg { display: block; }
 
   .ticket {
     background: var(--sheet);
@@ -267,7 +329,9 @@
     .nav { margin-top: 18px; }
     .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .side { position: static; }
-    .bench li { grid-template-columns: 1fr; gap: 2px; }
+    .bench li { grid-template-columns: 2rem minmax(0, 1fr); }
+    .bench li span { grid-column: 2; }
+    .swatch { grid-row: span 2; }
     .stamp { margin-left: 0; }
   }
 
@@ -287,11 +351,13 @@
 </style>
 </head>
 <body>
+  <a class="skip" href="#file">Skip to the file</a>
   <div class="wrap">
     <header class="mast">
       <div>
-        <p class="kicker">@PHANTOMP9 · Berlin</p>
+        <p class="kicker"><a href="https://x.com/PHANTOMP9" rel="noreferrer">@PHANTOMP9</a> · Berlin</p>
         <h1><span class="lock">CHRIS</span><br><span class="lock">HUBWEBER</span></h1>
+        <p class="han" lang="zh-Hans">克里斯·胡布维伯</p>
       </div>
       <nav class="nav" aria-label="Page">
         <a href="#file">The file</a>
@@ -305,18 +371,18 @@
 
     <div class="layout">
       <main>
-        <p class="lede">One person. One HTML file. Open it with the network off. The file is the whole thing.</p>
+        <p class="lede">One person in Berlin. One HTML file. Open it with the network off. The file is the whole thing.</p>
 
         <section id="file">
           <span class="idx">01</span>
           <h2>The file</h2>
-          <p>This page is one HTML file. It uses no outside font, script, icon, or image. After it loads, it does not call another site to keep working.</p>
+          <p>No outside font, script, icon, or image is used. After this file loads, it does not call another site to keep working.</p>
         </section>
 
         <section id="name">
           <span class="idx">02</span>
           <h2>The name</h2>
-          <p>The name on this page is CHRIS HUBWEBER. That is the display name on X. One person in Berlin. The name is not a product, a model, or a firm.</p>
+          <p>CHRIS HUBWEBER is the display name on X. The name is not a product, a model, or a firm.</p>
         </section>
 
         <section id="bench">
@@ -324,21 +390,38 @@
           <h2>On the bench</h2>
           <p>Three instruments set the standard. Each is one HTML file plus a small launcher. This page does not serve them.</p>
           <ul class="bench">
-            <li><strong>RasterGeo</strong><span>A geometric raster board. A proof file, not a second name, and not a download from this page.</span></li>
-            <li><strong>AI-Builder-Bench</strong><span>Local builder utilities. No account. Data stays in the browser.</span></li>
-            <li><strong>Prompt-Forge</strong><span>A local prompt library with variables and versions. No account. Data stays in the browser.</span></li>
+            <li><i class="swatch rg" aria-hidden="true"></i><strong>RasterGeo</strong><span>A geometric raster board. A proof file, not a second name, and not a download from this page.</span></li>
+            <li><i class="swatch bb" aria-hidden="true"></i><strong>AI-Builder-Bench</strong><span>Local builder utilities. No account. Data stays in the browser.</span></li>
+            <li><i class="swatch pf" aria-hidden="true"></i><strong>Prompt-Forge</strong><span>A local prompt library with variables and versions. No account. Data stays in the browser.</span></li>
           </ul>
         </section>
 
         <section id="person">
           <span class="idx">04</span>
           <h2>The person</h2>
-          <p>One person: CHRIS HUBWEBER, Berlin. The X handle is <a href="https://x.com/PHANTOMP9" rel="noreferrer">@PHANTOMP9</a>. The profile also gives the name <span lang="zh-Hans">克里斯·胡布维伯</span>. A question about these files can go there.</p>
+          <p>The X handle is <a href="https://x.com/PHANTOMP9" rel="noreferrer">@PHANTOMP9</a>. The profile also gives the name <span lang="zh-Hans">克里斯·胡布维伯</span>. A question about these files can go there.</p>
         </section>
       </main>
 
       <aside class="side">
-        <div class="stamp" aria-hidden="true">C.H.</div>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 104 104" width="104" height="104" aria-hidden="true">
+            <circle cx="52" cy="52" r="49" fill="#efeae0" stroke="#7a2216" stroke-width="2"/>
+            <circle cx="52" cy="52" r="43" fill="none" stroke="#7a2216" stroke-width="1"/>
+            <g>
+              <rect x="36" y="28" width="7" height="7" fill="#7a2216"/>
+              <rect x="46" y="28" width="7" height="7" fill="#7a2216"/>
+              <rect x="56" y="28" width="7" height="7" fill="none" stroke="#7a2216" stroke-width="1"/>
+              <rect x="36" y="38" width="7" height="7" fill="#7a2216"/>
+              <rect x="46" y="38" width="7" height="7" fill="none" stroke="#7a2216" stroke-width="1"/>
+              <rect x="56" y="38" width="7" height="7" fill="#16140f"/>
+              <rect x="36" y="48" width="7" height="7" fill="#7a2216"/>
+              <rect x="46" y="48" width="7" height="7" fill="#7a2216"/>
+              <rect x="56" y="48" width="7" height="7" fill="none" stroke="#7a2216" stroke-width="1"/>
+            </g>
+            <text x="52" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#7a2216">C.H.</text>
+          </svg>
+        </div>
         <dl class="ticket">
           <div class="ticket-head">
             <span>This page</span>
